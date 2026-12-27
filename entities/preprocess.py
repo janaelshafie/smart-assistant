@@ -11,7 +11,8 @@ DATA = Path(__file__).resolve().parents[1] / "data" / "processed"
 # Entity types we learn. The other types are very rare here and become "O".
 ENTITY_TYPES = [
     "date", "time", "timeofday", "general_frequency", "event_name",
-    "list_name", "person", "relation", "place_name", "meal_type",
+    "list_name", "item_name", "person", "relation", "place_name",
+    "meal_type",
 ]
 LABELS = ["O"] + [f"{p}-{t}" for t in ENTITY_TYPES for p in ("B", "I")]
 label2id = {name: i for i, name in enumerate(LABELS)}
