@@ -1,0 +1,97 @@
+[
+  {
+    "user": "wake me up at nine am on friday",
+    "form": {"intent": "alarm_set", "status": "success", "entities": {"time": ["9:00 AM"], "date": ["friday"]}, "missing": [], "results": []},
+    "response": "Your alarm is set for 9:00 AM on Friday."
+  },
+  {
+    "user": "set an alarm",
+    "form": {"intent": "alarm_set", "status": "missing_info", "entities": {}, "missing": ["time"], "results": []},
+    "response": "What time should I set the alarm for?"
+  },
+  {
+    "user": "wake me up at nine",
+    "form": {"intent": "alarm_set", "status": "ambiguous_time", "entities": {"time": ["nine"]}, "missing": ["time"], "results": []},
+    "response": "Is that nine in the morning or nine in the evening?"
+  },
+  {
+    "user": "what alarms do i have tomorrow",
+    "form": {"intent": "alarm_query", "status": "success", "entities": {"date": ["tomorrow"]}, "missing": [], "results": [{"time": "7:00 AM", "date": "tomorrow"}, {"time": "8:30 AM", "date": "tomorrow"}]},
+    "response": "You have two alarms tomorrow, at 7:00 AM and 8:30 AM."
+  },
+  {
+    "user": "do i have any alarms",
+    "form": {"intent": "alarm_query", "status": "not_found", "entities": {}, "missing": [], "results": []},
+    "response": "You don't have any alarms set."
+  },
+  {
+    "user": "add a meeting with adam tomorrow at three pm",
+    "form": {"intent": "calendar_set", "status": "success", "entities": {"event_name": ["meeting"], "person": ["adam"], "date": ["tomorrow"], "time": ["3:00 PM"]}, "missing": [], "results": []},
+    "response": "I added your meeting with Adam tomorrow at 3:00 PM."
+  },
+  {
+    "user": "schedule a dentist appointment",
+    "form": {"intent": "calendar_set", "status": "missing_info", "entities": {"event_name": ["dentist appointment"]}, "missing": ["date"], "results": []},
+    "response": "What day is your dentist appointment?"
+  },
+  {
+    "user": "what's on my calendar tomorrow",
+    "form": {"intent": "calendar_query", "status": "success", "entities": {"date": ["tomorrow"]}, "missing": [], "results": [{"event_name": "meeting", "person": "adam", "date": "tomorrow", "time": "3:00 PM"}]},
+    "response": "You have a meeting with Adam tomorrow at 3:00 PM."
+  },
+  {
+    "user": "what's on my calendar tomorrow",
+    "form": {"intent": "calendar_query", "status": "not_found", "entities": {"date": ["tomorrow"]}, "missing": [], "results": []},
+    "response": "You have nothing scheduled for tomorrow."
+  },
+  {
+    "user": "cancel my meeting on friday",
+    "form": {"intent": "calendar_remove", "status": "success", "entities": {"event_name": ["meeting"], "date": ["friday"]}, "missing": [], "results": []},
+    "response": "I removed your meeting on Friday."
+  },
+  {
+    "user": "cancel my meeting on friday",
+    "form": {"intent": "calendar_remove", "status": "multiple_matches", "entities": {"event_name": ["meeting"], "date": ["friday"]}, "missing": [], "results": [{"event_name": "meeting", "person": "adam", "date": "friday", "time": "10:00 AM"}, {"event_name": "meeting", "person": "sara", "date": "friday", "time": "2:00 PM"}]},
+    "response": "You have two meetings on Friday: one with Adam at 10:00 AM and one with Sara at 2:00 PM. Which one should I remove?"
+  },
+  {
+    "user": "add pasta and milk to my shopping list",
+    "form": {"intent": "lists_createoradd", "status": "success", "entities": {"item_name": ["pasta", "milk"], "list_name": ["shopping"]}, "missing": [], "results": []},
+    "response": "I added pasta and milk to your shopping list."
+  },
+  {
+    "user": "create a new grocery list",
+    "form": {"intent": "lists_createoradd", "status": "success", "entities": {"list_name": ["grocery"]}, "missing": [], "results": []},
+    "response": "I created your grocery list."
+  },
+  {
+    "user": "add wine to list",
+    "form": {"intent": "lists_createoradd", "status": "missing_info", "entities": {"item_name": ["wine"]}, "missing": ["list_name"], "results": []},
+    "response": "Which list should I add wine to?"
+  },
+  {
+    "user": "what's on my shopping list",
+    "form": {"intent": "lists_query", "status": "success", "entities": {"list_name": ["shopping"]}, "missing": [], "results": [{"item_name": "milk"}, {"item_name": "eggs"}]},
+    "response": "Your shopping list has milk and eggs."
+  },
+  {
+    "user": "what lists do i have",
+    "form": {"intent": "lists_query", "status": "success", "entities": {}, "missing": [], "results": [{"list_name": "shopping"}, {"list_name": "to do"}]},
+    "response": "You have two lists: shopping and to do."
+  },
+  {
+    "user": "remove milk from my shopping list",
+    "form": {"intent": "lists_remove", "status": "success", "entities": {"item_name": ["milk"], "list_name": ["shopping"]}, "missing": [], "results": []},
+    "response": "I removed milk from your shopping list."
+  },
+  {
+    "user": "remove milk from my shopping list",
+    "form": {"intent": "lists_remove", "status": "not_found", "entities": {"item_name": ["milk"], "list_name": ["shopping"]}, "missing": [], "results": []},
+    "response": "I couldn't find milk on your shopping list."
+  },
+  {
+    "user": "delete my shopping list",
+    "form": {"intent": "lists_remove", "status": "error", "entities": {"list_name": ["shopping"]}, "missing": [], "results": []},
+    "response": "Sorry, something went wrong and I couldn't delete your shopping list."
+  }
+]
