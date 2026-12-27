@@ -91,6 +91,17 @@
   },
   {
     "user": "delete my shopping list",
+    "form": {"intent": "lists_remove", "status": "needs_confirmation", "entities": {"list_name": ["shopping"]}, "missing": [], "results": []},
+    "response": "Are you sure you want to delete your whole shopping list?"
+  },
+  {
+    "user": "delete my shopping list",
+    "confirmed": true,
+    "form": {"intent": "lists_remove", "status": "success", "entities": {"list_name": ["shopping"]}, "missing": [], "results": []},
+    "response": "I deleted your shopping list."
+  },
+  {
+    "user": "delete my shopping list",
     "form": {"intent": "lists_remove", "status": "error", "entities": {"list_name": ["shopping"]}, "missing": [], "results": []},
     "response": "Sorry, something went wrong and I couldn't delete your shopping list."
   }

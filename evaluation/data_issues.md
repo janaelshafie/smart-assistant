@@ -61,6 +61,7 @@ Macro F1 should be reported alongside accuracy. Class weights are an option.
 ## Not a problem
 - Sentences without entities ("please list active alarms") are kept on purpose
   as negative examples, so the model learns not to invent entities.
+- Duplicates are rare (checked 2026-12-28): 4 of 619 test sentences and 1 of 442 dev
+  sentences also appear in train. This is too few to change the scores noticeably.
 
-## Still to check
-- Duplicate sentences shared between train and test, which would inflate the scores.
+Limits of the assistant itself are in [limitations.md](limitations.md).

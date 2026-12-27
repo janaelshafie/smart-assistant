@@ -7,7 +7,7 @@ Provisional project structure for the Smart Assistant team.
 - `intent/` - Person 1
 - `entities/` - Person 2
 - `responses/` - Person 3
-- `actions/` - Person 2
+- `actions/` - Person 3
 - `dialogue/` - Person 3
 - `app/` - Person 1
 - `contracts/` - Shared JSON formats and examples

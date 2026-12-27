@@ -1,0 +1,8 @@
+__pycache__/
+
+# Personal data saved by the assistant
+actions/storage.json
+actions/storage.tmp
+
+# Too big for GitHub: share it another way
+entities/model/
