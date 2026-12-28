@@ -100,4 +100,10 @@ fill in the form, and writes the reply from templates in `responses/replies.py`.
 - At most 4 events or alarms, and 5 list items, appear in one reply.
 - Some combinations are unlikely in real life, such as onions on a school list.
 
+**Changed after the first training (2026-12-28).** The first model had 88.2% of dev replies with
+all facts correct, and all 5 of the mistakes it printed were wrong names ("Ibrahim" instead of
+"Amira"). Train had only 30 names, all in lowercase, so T5 memorised them. Names, places and
+dates now have capital letters in the input, and train has about 210 names. Scores from before
+and after this change are on different dev and test sets, so compare them with care.
+
 If the form or the templates change, rebuild the dataset and retrain T5.

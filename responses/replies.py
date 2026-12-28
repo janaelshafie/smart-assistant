@@ -6,11 +6,9 @@ wordings, and one is picked at random.
 import re
 
 from responses.pools import MEALS, TASKS
+from responses.preprocess import NAMES, date_words, title
 
 NUMBERS = ["no", "one", "two", "three", "four", "five"]
-NAMES = {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
-         "january", "february", "march", "april", "may", "june", "july", "august",
-         "september", "october", "november", "december"}
 
 
 # ------------------------------------------------- small pieces of a sentence
@@ -18,17 +16,6 @@ NAMES = {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "su
 def join(values):
     """['a', 'b', 'c'] -> 'a, b and c'"""
     return " and ".join([", ".join(values[:-1]), values[-1]] if len(values) > 1 else values)
-
-
-def title(text):
-    """'adam and sara' -> 'Adam and Sara', but 'the gym' stays as it is."""
-    if text.startswith("the "):
-        return text
-    return " ".join(w if w == "and" else w.capitalize() for w in text.split())
-
-
-def date_words(date):
-    return " ".join(w.capitalize() if w in NAMES else w for w in date.split())
 
 
 def on(date):
@@ -102,8 +89,8 @@ WHICH_DAY = "I heard {}. Which day do you mean?"
 
 def ask_date(e, subject):
     """The user gave a date we do not understand, or more than one day."""
-    return [f"Which day do you mean by \"{e['date']}\"{subject}?",
-            f"I need one exact day{subject}. Which day do you mean by \"{e['date']}\"?"]
+    return [f"Which day do you mean by \"{date_words(e['date'])}\"{subject}?",
+            f"I need one exact day{subject}. Which day do you mean by \"{date_words(e['date'])}\"?"]
 
 
 def ask_time(e, subject):

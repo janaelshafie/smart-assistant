@@ -19,7 +19,7 @@ from responses.preprocess import invented_facts, load_split, missing_facts
 
 MODEL_DIR = Path(__file__).resolve().parent / "model"
 RESULTS_DIR = Path(__file__).resolve().parents[1] / "evaluation"
-# The longest input in the dataset is 167 tokens and the longest reply is 77.
+# The longest input in the dataset is 128 tokens and the longest reply is 81.
 MAX_INPUT, MAX_REPLY = 256, 96
 
 

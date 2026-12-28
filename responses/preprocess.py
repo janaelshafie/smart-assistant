@@ -1,7 +1,7 @@
 """Turns a form (contracts/response_form.md) into the line of text T5 reads.
 
     form_to_text(form)
-    -> "intent: alarm set | status: success | time: 9:00 AM | date: friday"
+    -> "intent: alarm set | status: success | time: 9:00 AM | date: Friday"
 
 T5 has no symbol for { or }, so we cannot give it JSON.
 """
@@ -11,14 +11,41 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "responses"
 
+NAMES = {"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+         "january", "february", "march", "april", "may", "june", "july", "august",
+         "september", "october", "november", "december"}
+
+
+def title(text):
+    """'adam and sara' -> 'Adam and Sara', but 'the gym' stays as it is."""
+    if text.startswith("the "):
+        return text
+    return " ".join(w if w == "and" else w.capitalize() for w in text.split())
+
+
+def date_words(date):
+    return " ".join(w.capitalize() if w in NAMES else w for w in date.split())
+
+
+def capitals(kind, value):
+    """Names get their capital letters here, so T5 only has to copy them.
+
+    T5 reads "amira" and "Amira" as different pieces, and it used to replace names
+    it did not know with names it did ("Ibrahim").
+    """
+    if kind in ("person", "place_name"):
+        return title(value)
+    return date_words(value) if kind == "date" else value
+
 
 def form_to_text(form):
     parts = [f"intent: {form['intent']}", f"status: {form['status']}"]
-    parts += [f"{kind}: {', '.join(values)}" for kind, values in form["entities"].items()]
+    parts += [f"{kind}: {', '.join(capitals(kind, v) for v in values)}"
+              for kind, values in form["entities"].items()]
     if form["missing"]:
         parts.append("missing: " + ", ".join(form["missing"]))
     if form["results"]:
-        rows = [", ".join(f"{kind} = {value}" for kind, value in row.items())
+        rows = [", ".join(f"{kind} = {capitals(kind, value)}" for kind, value in row.items())
                 for row in form["results"]]
         parts.append("results: " + " ; ".join(rows))
     return re.sub(r"(?<=[a-z])_(?=[a-z])", " ", " | ".join(parts))
@@ -29,11 +56,17 @@ def missing_facts(form, response):
 
     This is our factual-consistency check: an empty list means nothing was left out.
     """
-    values = [v for values in form["entities"].values() for v in values]
-    values += [v for row in form["results"] for v in row.values()]
-    response = response.lower()
-    # "meetings" also counts as mentioned when the response says "meeting".
-    return [v for v in values if v.lower().removesuffix("s") not in response]
+    facts = [(kind, v) for kind, values in form["entities"].items() for v in values]
+    facts += [fact for row in form["results"] for fact in row.items()]
+
+    def mentioned(kind, value):
+        # Whole words only, so "Samir" does not count as "Sam". For events,
+        # "meetings" also counts as mentioned when the response says "meeting".
+        ending = "s?" if kind == "event_name" else ""
+        words = re.escape(value.removesuffix("s") if ending else value)
+        return re.search(rf"(?<!\w){words}{ending}(?!\w)", response, re.IGNORECASE)
+
+    return [value for kind, value in facts if not mentioned(kind, value)]
 
 
 def invented_facts(form, response):

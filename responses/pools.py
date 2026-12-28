@@ -26,9 +26,31 @@ book a hotel|charge the camera|wash the car|feed the cat|email the professor|pri
 pack my suitcase|study for the final|back up my laptop|order new glasses|fix the bike|
 visit grandma|take out the trash""")
 
-PEOPLE = _list("""adam|sara|omar|laila|john|emma|michael|olivia|youssef|nour|david|sophia|karim|mona|
-daniel|hana|james|mariam|lucas|amira|robert|julia|tarek|salma|peter|anna|hassan|dina|kevin|
-grace|ali|farah|thomas|chloe|ibrahim|yasmin|mark|nina|sam|rania|victor|zeina|paul|lina""")
+# Many names on purpose: with only 30, T5 memorised them instead of copying.
+PEOPLE = _list("""adam|sara|omar|laila|john|emma|michael|olivia|youssef|nour|david|sophia|karim|mona|daniel|
+hana|james|mariam|lucas|amira|robert|julia|tarek|salma|peter|anna|hassan|dina|kevin|grace|
+ali|farah|thomas|chloe|ibrahim|yasmin|mark|nina|sam|rania|victor|zeina|paul|lina|ahmed|
+mohamed|mahmoud|mostafa|khaled|amr|sherif|hossam|walid|ramy|sameh|fady|hady|ziad|yehia|seif|
+marwan|bassel|nader|wael|ashraf|gamal|samir|adel|magdy|hesham|tamer|ayman|osama|bilal|hamza|
+anas|zaid|rashid|faisal|khalil|jamal|yara|malak|jana|habiba|menna|aya|esraa|heba|nada|noha|
+reem|rana|ghada|maha|amal|iman|doaa|shaimaa|nesma|radwa|passant|farida|nadine|jude|layan|
+shahd|sondos|hoda|samira|latifa|zahra|huda|leila|nadia|william|henry|oliver|jack|noah|liam|
+ethan|mason|logan|jacob|aiden|owen|dylan|caleb|nathan|isaac|connor|hunter|tyler|jordan|
+austin|brandon|justin|ryan|eric|brian|scott|jeff|greg|steve|tony|frank|carl|walter|harold|
+george|edward|charles|andrew|matthew|joshua|christopher|patrick|sean|simon|martin|oscar|
+felix|hugo|leo|max|theo|jasper|miles|elliot|charlotte|amelia|ava|isabella|mia|harper|evelyn|
+abigail|emily|ella|scarlett|madison|lily|zoe|hannah|natalie|leah|audrey|claire|lucy|stella|
+violet|hazel|ruby|alice|clara|eleanor|margaret|helen|susan|karen|linda|barbara|patricia|
+jennifer|jessica|ashley|amanda|melissa|rebecca|laura|rachel|megan|nicole|katherine|diana|
+monica|veronica|gloria|teresa|rosa|carmen|elena|sofia|camila|valentina|lucia|marta|ingrid|
+astrid|freya|bianca|carlos|diego|javier|miguel|pablo|rafael|sergio|mateo|andres|luis|
+giovanni|marco|luca|pierre|jean|antoine|klaus|dieter|stefan|lars|sven|bjorn|ivan|dmitri|
+sergei|boris|olga|natasha|irina|svetlana|katya|wei|ming|jing|yuki|kenji|hiroshi|sakura|
+haruto|priya|arjun|rahul|anjali|deepak|sanjay|kavita|ravi|neha|vikram|aisha|kwame|chidi|
+amara|zuri|thabo|ngozi|mike stein|john smith|sara ahmed|omar hassan|emily clark|david lee|
+maria garcia|adam khalil|nour adel|laura king|tom baker|lina farouk|james wilson|
+hana mostafa|peter novak|yara samir|doctor brown|professor ali|mister jones|doctor salem|
+coach miller|professor green|aunt mary|uncle joe""")
 
 RELATIONS = _list("mom|dad|sister|brother|boss|wife|husband|uncle|aunt|cousin|roommate|manager|friend|son")
 
