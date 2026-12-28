@@ -76,6 +76,10 @@ Share of the labelled phrases in the full dataset (train, dev and test) that it 
 
 ## Response generation
 
-Not built yet. Add its limitations here after evaluation. One is already known: MASSIVE has no
-responses, so the training replies will be written by us from templates, and may be less varied
-than real conversations.
+The model is not trained yet. Add its results and limitations here after evaluation. Known so far:
+
+- **The training replies come from templates**, because MASSIVE has no replies. T5 learns to
+  imitate them, so its replies will not be more varied than the templates.
+- **The templates alone could already answer every form.** They are a fair baseline to compare T5 with.
+- **Long lists are not covered.** The dataset has at most 4 events or alarms, and 5 list items, per reply.
+- **The test set is synthetic too.** Forms from real conversations should also be tried by hand.

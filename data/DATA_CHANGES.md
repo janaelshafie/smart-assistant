@@ -67,3 +67,37 @@ The last rule changed `person`, `relation`, `event_name`, `meal_type`, `drink_ty
 - With only 21 dev and 24 test items, the `item_name` F1 will be a rough estimate.
 - The report should state that the original MASSIVE labels were modified.
 - The intent classifier is not affected.
+
+## 3. Response dataset created (2026-12-28)
+
+**Why:** MASSIVE has requests but no replies, so the T5 model needs a dataset of its own.
+
+**What:** `data/responses/` holds pairs of a form and the reply we want:
+train (3,000), dev (400) and test (400). Each line has:
+
+| Field | Meaning |
+|---|---|
+| `input` | The form as one line of text, which is what T5 reads |
+| `target` | The reply T5 should learn to write |
+| `form` | The original form, used to check facts |
+
+**How:** `py -m responses.build_dataset` invents a situation, lets the real action handler
+fill in the form, and writes the reply from templates in `responses/replies.py`. The
+21 agreed examples in `contracts/` are included in train. Running it again gives the same files.
+
+**The data is synthetic.** The names, items and replies were written by an AI assistant
+(Claude), not collected from people. No sentences from MASSIVE are used.
+
+**Checks:**
+- Every reply mentions every detail in its form, and no clock time that is not in it.
+- No input appears in more than one split.
+- Event names, people, list items and list names in dev and test never appear in train, so the
+  test shows whether T5 copies new words correctly.
+
+**Limits:**
+- The wordings are the same in all splits. The test measures copying and correct facts, not
+  whether T5 can handle new situations or write more varied replies than the templates.
+- At most 4 events or alarms, and 5 list items, appear in one reply.
+- Some combinations are unlikely in real life, such as onions on a school list.
+
+If the form or the templates change, rebuild the dataset and retrain T5.
