@@ -1,0 +1,7 @@
+{
+  "examples": 400,
+  "rougeL": 0.877,
+  "nothing_missing": 0.99,
+  "nothing_invented": 1.0,
+  "facts_all_correct": 0.99
+}

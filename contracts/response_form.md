@@ -71,6 +71,9 @@ More examples: [response_form_examples.json](response_form_examples.json).
   but only after a yes. The first call gives `needs_confirmation`. If the user agrees, `dialogue/`
   calls `handle(...)` again with the same intent and entities and `confirmed=True`.
   If only some items were on the list, `item_name` holds only the ones removed.
+- **`calendar_remove`**: if several events match, the first call gives `multiple_matches`. When the
+  user picks one, `dialogue/` calls `handle(...)` again with `choice` set to its position in
+  `results`, counting from 0. The form then describes that event.
 - **`lists_query`**: results hold `item_name` for one list's contents, or `list_name`
   when the user asks which lists exist.
 - Any change to this form must be agreed by Persons 2 and 3, because the response

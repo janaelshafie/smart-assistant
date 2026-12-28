@@ -22,11 +22,13 @@ class Stop(Exception):
         self.status, self.missing, self.results = status, list(missing), list(results)
 
 
-def handle(intent, entities, now=None, path=storage.DEFAULT_PATH, confirmed=False):
+def handle(intent, entities, now=None, path=storage.DEFAULT_PATH, confirmed=False,
+           choice=None):
     """entities: the list from extract_entities, or {type: [values]}.
 
     If the status is "needs_confirmation" and the user says yes, call this again
-    with the same intent and entities and confirmed=True.
+    with the same intent and entities and confirmed=True. If it is "multiple_matches",
+    call it again with choice=the position of the right event in the form's results.
     """
     action = ACTIONS[intent]
     now = now or datetime.now()
@@ -45,7 +47,8 @@ def handle(intent, entities, now=None, path=storage.DEFAULT_PATH, confirmed=Fals
         data = storage.load(path)
         if intent == "lists_remove" and not confirmed:
             _check_whole_list(data, entities)
-        form["results"] = action(data, entities, time, now) or []
+        extra = {} if choice is None else {"choice": choice}
+        form["results"] = action(data, entities, time, now, **extra) or []
         if not intent.endswith("query"):
             storage.save(data, path)
     except Stop as stop:
@@ -116,8 +119,18 @@ def _words(text):
     return {w.removesuffix("'s").removesuffix("s") for w in text.lower().split()}
 
 
+def _order(entry):
+    """For sorting: earliest first."""
+    clock = parse_time(entry.get("time", ""))
+    has_clock = clock not in (None, AMBIGUOUS)
+    return entry["date"], _moment(entry).time().isoformat() if has_clock else ""
+
+
 def _find(entries, entities, now):
-    """Entries that match the user's date and details. No date means from today on."""
+    """Entries that match the user's date and details, earliest first.
+
+    No date means from today on.
+    """
     first, last = _read_date(entities, now) or (now.date(), date.max)
     wanted = set()
     for kind in DETAILS:
@@ -128,20 +141,15 @@ def _find(entries, entities, now):
         known = _words(" ".join(entry[kind] for kind in DETAILS if kind in entry))
         if wanted <= known and first <= date.fromisoformat(entry["date"]) <= last:
             found.append(entry)
-    return found
+    return sorted(found, key=_order)
 
 
 def _describe(found, entities, now):
-    """Turn stored entries into the form's results, earliest first."""
-    def order(entry):
-        clock = parse_time(entry.get("time", ""))
-        has_clock = clock not in (None, AMBIGUOUS)
-        return entry["date"], _moment(entry).time().isoformat() if has_clock else ""
-
+    """Turn stored entries into the form's results."""
     span = _read_date(entities, now)
     one_day = "date" in entities and span[0] == span[1]
     results = []
-    for entry in sorted(found, key=order):
+    for entry in found:
         day = date.fromisoformat(entry["date"])
         # "this week" would hide which day it is, so then we write "March 5".
         words = entities["date"][0] if one_day else f"{day:%B} {day.day}"
@@ -200,7 +208,7 @@ def calendar_query(data, entities, time, now):
     return _describe(found, entities, now)
 
 
-def calendar_remove(data, entities, time, now):
+def calendar_remove(data, entities, time, now, choice=None):
     if not {"event_name", "meal_type", "date"} & set(entities):
         raise Stop("missing_info", ["event_name"])
     if time == AMBIGUOUS:
@@ -212,7 +220,12 @@ def calendar_remove(data, entities, time, now):
     if not found:
         raise Stop("not_found")
     if len(found) > 1:
-        raise Stop("multiple_matches", results=_describe(found, entities, now))
+        results = _describe(found, entities, now)
+        if choice is None:
+            raise Stop("multiple_matches", results=results)
+        found = [found[choice]]
+        entities.clear()  # say exactly which event was removed
+        entities.update({kind: [value] for kind, value in results[choice].items()})
     data["events"].remove(found[0])
 
 

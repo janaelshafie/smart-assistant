@@ -11,9 +11,8 @@ The action handler points were confirmed by running the code.
 1. **The full pipeline has not been tested.** The handler was tested with the dataset's
    correct labels, not with predictions from the models. Mistakes by the intent and entity
    models will carry through to the final response.
-2. **Confirming a list deletion is only half built.** The handler asks before deleting a whole
-   list, but `dialogue/` must still handle the user's "yes". Until then, lists cannot be
-   deleted by talking to the assistant.
+2. **Follow-up questions were not tested with the intent and entity models.** `dialogue/` works
+   with the handler and T5, but its new requests were entered by hand.
 
 ## Understanding the request
 
@@ -66,7 +65,18 @@ Share of the labelled phrases in the full dataset (train, dev and test) that it 
 - **One user only.** Everything is in one JSON file on one computer, without encryption.
 - **Old alarms and events are never cleaned up.**
 
+## Dialogue
+
+- **It only remembers its last question.** "Move it to friday" after an alarm is set will not work.
+- **Answers are read with simple rules, not a model.** An answer that starts like a request
+  ("show and tell") is treated as a new request, and an unusual request may be taken as an answer.
+- **"No, I meant friday" is not understood.** After a question, "no" on its own drops the request.
+- **The question is lost when the app closes.**
+
 ## Fixed
+
+- **Confirming a list deletion was only half built** (fixed 2026-12-28). `dialogue/` now handles
+  the user's "yes".
 
 - **A missed item could delete a whole list** (fixed 2026-12-28). If the entity model missed
   `milk` in "remove milk from my shopping list", the list was deleted. The handler now
@@ -76,8 +86,30 @@ Share of the labelled phrases in the full dataset (train, dev and test) that it 
 
 ## Response generation
 
-The model is not trained yet. Add its results and limitations here after evaluation. Known so far:
+Fine-tuned `t5-small`, measured on 400 unseen synthetic test examples:
 
+| Score | Result |
+|---|---|
+| All facts correct | 99% (396 of 400) |
+| No invented times or names | 100% |
+| ROUGE-L | 0.877 |
+
+The scores are in [response_results.json](response_results.json), and every reply is in
+[response_predictions.csv](response_predictions.csv).
+
+- **Events phrased as actions are its weak spot.** Of the 34 test replies that should quote an
+  event such as "visit grandma", 16 did not quote it correctly. Most are only awkward
+  ("I cancelled your visit grandma"), but 3 of the 4 factual mistakes are of this kind.
+- **The fourth mistake left out an item.** Asked about ice cream and running shoes, it did not
+  say that the running shoes were missing from the list.
+- **One reply is broken.** With no lists saved, "what lists do I have?" gets "There are no lists on
+  your." We found this by trying conversations by hand.
+- **The fact check is limited.** It does not judge whether a reply sounds natural, and it looks for
+  invented times and names only, so "return grandma" counted as missing, not as invented.
+- **The first version memorised names.** It got 88.2% of the dev facts right, often replacing new names
+  with "Ibrahim". Capitalised input and more training names fixed this (see
+  [DATA_CHANGES.md](../data/DATA_CHANGES.md)). The dev set changed too, so the scores are not
+  an exact comparison.
 - **The training replies come from templates**, because MASSIVE has no replies. T5 learns to
   imitate them, so its replies will not be more varied than the templates.
 - **The templates alone could already answer every form.** They are a fair baseline to compare T5 with.
